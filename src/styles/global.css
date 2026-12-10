@@ -6,3 +6,7 @@
   --color-main: #168bff;
   --color-accent: #F5A25B;
 }
+
+html {
+  scroll-behavior: smooth;
+}
