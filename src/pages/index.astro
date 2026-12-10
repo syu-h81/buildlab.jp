@@ -70,9 +70,6 @@ const strengths = [
 				<a href="#about" class="hero-action inline-flex min-h-11 items-center gap-3 rounded-sm text-sm font-bold tracking-wide transition-colors hover:text-[#b5dcff]">
 					BuildLabについて <span aria-hidden="true">↓</span>
 				</a>
-				<button data-hero-motion type="button" hidden class="hero-action min-h-11 cursor-pointer rounded-full border border-white/50 bg-black/30 px-4 text-xs font-bold transition-colors hover:bg-white hover:text-[#102231]">
-					写真の切り替えを停止
-				</button>
 			</div>
 		</section>
 
@@ -261,26 +258,6 @@ const strengths = [
 			allowTouchMove: false,
 			autoplay: { enabled: !preference.matches, delay: 4500, disableOnInteraction: false },
 		});
-
-		const updateMotionButton = () => {
-			motionButton.hidden = preference.matches;
-			motionButton.textContent = swiper.autoplay.running ? '写真の切り替えを停止' : '写真の切り替えを再生';
-		};
-
-		motionButton.addEventListener('click', () => {
-			if (swiper.autoplay.running) {
-				swiper.autoplay.stop();
-			} else {
-				swiper.autoplay.start();
-			}
-			updateMotionButton();
-		});
-
-		preference.addEventListener('change', () => {
-			if (preference.matches) swiper.autoplay.stop();
-			updateMotionButton();
-		});
-		updateMotionButton();
 	}
 </script>
 
