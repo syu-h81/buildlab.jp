@@ -4,33 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import CTA from '../components/CTA.astro';
-
-const services = [
-	{
-		number: '01',
-		label: 'Web Site',
-		title: 'Webサイト制作',
-		text: '企業や店舗の魅力がきちんと伝わるWebサイトを、企画・デザイン・コーディングまで一貫して制作します。',
-	},
-	{
-		number: '02',
-		label: 'Landing Page',
-		title: 'LP制作',
-		text: '商品やサービスの特徴を整理し、問い合わせや申し込みにつながるランディングページを制作します。',
-	},
-	{
-		number: '03',
-		label: 'WordPress / CMS',
-		title: 'CMS構築',
-		text: 'お知らせやブログ、実績などを、自社で無理なく更新できるWebサイトを構築します。',
-	},
-	{
-		number: '04',
-		label: 'Support',
-		title: '運用・改善',
-		text: '公開して終わりではなく、更新・修正・改善など、公開後のWeb運用も継続してサポートします。',
-	},
-];
+import { services } from '../data/siteContent';
 
 const values = [
 	{

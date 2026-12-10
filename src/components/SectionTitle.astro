@@ -16,11 +16,12 @@ type Variant =
 interface Props {
 	variant: Variant;
 	eyebrow?: string;
+	eyebrowClass?: string;
 	subtitle?: string;
 	as?: 'h1' | 'h2';
 }
 
-const { variant, eyebrow, subtitle, as = 'h2' } = Astro.props as Props;
+const { variant, eyebrow, eyebrowClass, subtitle, as = 'h2' } = Astro.props as Props;
 const Heading = as;
 
 const styles: Record<
@@ -112,7 +113,7 @@ const currentStyles = styles[variant];
 ---
 
 <div class={currentStyles.container}>
-	{eyebrow && <p class={currentStyles.eyebrow}>{eyebrow}</p>}
+	{eyebrow && <p class={eyebrowClass ?? currentStyles.eyebrow}>{eyebrow}</p>}
 	{
 		currentStyles.headingRow ? (
 			<div class={currentStyles.headingRow}>

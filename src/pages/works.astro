@@ -4,53 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import CTA from '../components/CTA.astro';
-
-const filterCategories = ['All', 'Corporate', 'Service', 'Landing Page', 'WordPress', 'EC'];
-
-const works = [
-	{
-		image: '/m-holdings.png',
-		title: 'M Holdings様｜コーポレートサイト',
-		category: 'コーポレートサイト / 企業サイト / Web制作',
-		area: '広島県 / 尾道市',
-		filter: 'Corporate',
-	},
-	{
-		image: '/AQ-RESIDENCE.png',
-		title: 'AQ RESIDENCE様｜ブランドサイト',
-		category: '住宅 / 不動産 / ブランドサイト',
-		area: '広島県 / 福山市',
-		filter: 'Corporate',
-	},
-	{
-		image: '/kokoshiro.png',
-		title: 'ここしろ様｜サービスサイト',
-		category: '福祉 / 地域サービス / Web制作',
-		area: '広島県 / 尾道市',
-		filter: 'Service',
-	},
-	{
-		image: '/hirock-lab.png',
-		title: 'HIROCK LAB様｜メディアサイト',
-		category: '研究 / 教育 / 情報発信サイト',
-		area: '広島県',
-		filter: 'WordPress',
-	},
-	{
-		image: '/smile_sumai.png',
-		title: 'スマイル住まい様｜サービスサイト',
-		category: '住宅 / リフォーム / 集客サイト',
-		area: '岡山県',
-		filter: 'Landing Page',
-	},
-	{
-		image: '/primekaji.png',
-		title: 'プライム家事様｜サービスサイト',
-		category: '暮らし / 家事代行 / サービスサイト',
-		area: '関西地方',
-		filter: 'Service',
-	},
-];
+import WorkCard from '../components/WorkCard.astro';
+import { workFilters, works } from '../data/siteContent';
 ---
 
 <Layout
@@ -98,7 +53,7 @@ const works = [
 				</div>
 
 				<div class="mt-10 flex flex-wrap gap-3">
-					{filterCategories.map((category) => (
+					{workFilters.map((category) => (
 						<button type="button" class="filter-button rounded-full border border-[#ccd5d5] px-5 py-2 text-xs font-black uppercase tracking-[0.12em] text-[#687174] transition duration-300 hover:bg-[#172b2e] hover:text-white" data-filter-button={category} data-filter-category={category}>
 							{category}
 						</button>
@@ -107,16 +62,7 @@ const works = [
 
 				<div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 					{works.map((work) => (
-						<article class="work-card group overflow-hidden rounded-[18px] border border-[#ccd5d5] bg-white shadow-[0_10px_22px_rgb(44_62_62_/_0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgb(44_62_62_/_0.12)]" data-work-card data-work-category={work.filter}>
-							<div class="overflow-hidden">
-								<img src={work.image} alt="" class="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
-							</div>
-							<div class="p-7">
-								<p class="font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#9ab8b5]">{work.area}</p>
-								<h3 class="mt-4 text-xl font-black leading-snug tracking-[0.02em] text-[#202526]">{work.title}</h3>
-								<p class="mt-4 text-sm font-medium leading-7 tracking-[0.025em] text-[#687174]">{work.category}</p>
-							</div>
-						</article>
+						<WorkCard work={work} />
 					))}
 				</div>
 			</div>

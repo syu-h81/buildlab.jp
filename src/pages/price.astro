@@ -4,42 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import CTA from '../components/CTA.astro';
-
-const pricePlans = [
-	{
-		number: '01',
-		category: 'Landing Page',
-		title: 'LP制作',
-		price: '¥100,000〜',
-		description: '商品・サービス・キャンペーンなどの魅力を、1ページで分かりやすく伝えるWebページを制作します。',
-		included: ['ヒアリング', '構成・情報設計', 'Webデザイン', 'コーディング', 'スマートフォン対応', 'お問い合わせフォーム', 'SEO基本設定', '公開作業'],
-	},
-	{
-		number: '02',
-		category: 'Website',
-		title: 'Webサイト制作',
-		price: '¥200,000〜',
-		description: '企業・店舗・サービスなどの魅力を伝えるWebサイトを、設計から公開まで一貫して制作します。',
-		included: ['ヒアリング', 'サイト設計', '5ページ程度〜', 'Webデザイン', 'コーディング', 'スマートフォン対応', 'お問い合わせフォーム', 'SEO基本設定', 'アクセス解析設定', '公開作業'],
-	},
-	{
-		number: '03',
-		category: 'CMS / WordPress',
-		title: 'CMS・WordPressサイト',
-		price: '¥250,000〜',
-		description: 'お知らせ・ブログ・実績などを、お客様自身で更新できるWebサイトを制作します。',
-		included: ['Webサイト制作一式', 'WordPress / CMS構築', '投稿機能', '必要に応じたカスタム投稿', '管理画面設定', '更新方法のご案内'],
-	},
-	{
-		number: '04',
-		category: 'Renewal',
-		title: 'Webサイトリニューアル',
-		price: '¥200,000〜 / 要見積もり',
-		description: '既存サイトの課題を整理し、情報設計・デザイン・使いやすさなどを見直します。',
-		included: ['現状サイト調査', '情報設計の見直し', 'デザインリニューアル', 'コーディング', 'CMS移行', 'SEO・URL変更対応', '公開・移行作業'],
-		note: '既存環境や移行内容によって作業量が変わるため、個別にお見積もりします。',
-	},
-];
+import { pricePlans, priceEstimateNote } from '../data/siteContent';
 
 const options = [
 	{ name: 'ページ追加', price: '¥15,000〜 / 1ページ' },
@@ -205,7 +170,7 @@ const faqs = [
 					<div class="border-t border-[#ccd5d5]"></div>
 				</div>
 				<p class="mt-7 text-xs font-medium leading-7 text-[#687174]">
-					※表示価格は目安です。ページ数・機能・素材の準備状況などを確認し、正式なお見積もりをご案内します。
+					{priceEstimateNote}
 				</p>
 			</div>
 		</section>

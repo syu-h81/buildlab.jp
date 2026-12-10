@@ -1,0 +1,31 @@
+---
+import type { Work } from '../data/siteContent';
+
+interface Props {
+	work: Work;
+	featured?: boolean;
+}
+
+const { work, featured = false } = Astro.props;
+---
+
+<article
+	class="work-card group overflow-hidden rounded-[18px] border border-[#ccd5d5] bg-white shadow-[0_10px_22px_rgb(44_62_62_/_0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgb(44_62_62_/_0.12)]"
+	data-work-card={featured ? undefined : ''}
+	data-work-category={featured ? undefined : work.filter}
+>
+	<div class="overflow-hidden">
+		<img
+			src={work.image}
+			alt=""
+			class="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+			loading={featured ? 'lazy' : undefined}
+			decoding={featured ? 'async' : undefined}
+		/>
+	</div>
+	<div class="p-7">
+		<p class:list={['font-sans text-[11px] font-bold uppercase tracking-[0.16em]', featured ? 'text-[#526d69]' : 'text-[#9ab8b5]']}>{work.area}</p>
+		<h3 class="mt-4 text-xl font-black leading-snug tracking-[0.02em] text-[#202526]">{work.title}</h3>
+		<p class="mt-4 text-sm font-medium leading-7 tracking-[0.025em] text-[#687174]">{work.category}</p>
+	</div>
+</article>
