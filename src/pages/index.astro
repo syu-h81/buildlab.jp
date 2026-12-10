@@ -1,358 +1,243 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SectionTitle from '../components/SectionTitle.astro';
-import 'swiper/css';
-import 'swiper/css/effect-fade';
+import SectionLink from '../components/SectionLink.astro';
+import WorkCard from '../components/WorkCard.astro';
+import CTA from '../components/CTA.astro';
+import { flowPhases, priceEstimateNote, pricePlans, services, works } from '../data/siteContent';
 import heroImage01 from '../assets/images/hero-image-01.webp';
 import heroImage02 from '../assets/images/hero-image-02.webp';
 import heroImage03 from '../assets/images/hero-image-03.webp';
+import 'swiper/css';
+import 'swiper/css/effect-fade';
 
-const services = [
-	{
-		step: 'Step 1',
-		title: 'Research & Strategy',
-		subtitle: '調査・分析・戦略設計',
-		text: '事業とユーザーを理解し、サイトが担う役割と情報設計を明確にします。',
-		color: 'bg-[#082b3d]',
-	},
-	{
-		step: 'Step 2',
-		title: 'Design & Development',
-		subtitle: 'デザイン・サイト制作',
-		text: 'ブランドらしさを形にし、スマートフォンでも快適に使えるサイトを制作します。',
-		color: 'bg-[#51b99b]',
-	},
-	{
-		step: 'Step 3',
-		title: 'Growth & Support',
-		subtitle: '公開・改善・運用支援',
-		text: '公開後の更新や改善まで、事業の成長に合わせて継続的にサポートします。',
-		color: 'bg-[#ff8b1f]',
-	},
-];
+const heroImages = [heroImage01, heroImage02, heroImage03];
+const featuredWorks = works.slice(0, 3);
+const featuredPrices = pricePlans.filter((plan) => plan.featured);
+const eyebrowClass = 'font-sans text-sm font-medium italic tracking-[0.14em] text-[#526d69] sm:text-base';
 
-const works = [
-	{
-		image: '/m-holdings.png',
-		title: 'M Holdings様｜コーポレートサイト',
-		category: 'コーポレートサイト / 企業サイト / Web制作',
-		area: '広島県 / 尾道市',
-	},
-	{
-		image: '/AQ-RESIDENCE.png',
-		title: 'AQ RESIDENCE様｜ブランドサイト',
-		category: '住宅 / 不動産 / ブランドサイト',
-		area: '広島県 / 福山市',
-	},
-	{
-		image: '/kokoshiro.png',
-		title: 'ここしろ様｜サービスサイト',
-		category: '福祉 / 地域サービス / Web制作',
-		area: '広島県 / 尾道市',
-	},
-	{
-		image: '/hirock-lab.png',
-		title: 'HIROCK LAB様｜メディアサイト',
-		category: '研究 / 教育 / 情報発信サイト',
-		area: '広島県',
-	},
-	{
-		image: '/smile_sumai.png',
-		title: 'スマイル住まい様｜サービスサイト',
-		category: '住宅 / リフォーム / 集客サイト',
-		area: '岡山県',
-	},
-	{
-		image: '/primekaji.png',
-		title: 'プライム家事様｜サービスサイト',
-		category: '暮らし / 家事代行 / サービスサイト',
-		area: '関西地方',
-	},
-	{
-		image: '/pivotta.png',
-		title: 'Pivotta様｜プロダクトサイト',
-		category: 'SaaS / ITサービス / LP制作',
-		area: '東京都',
-	},
-	{
-		image: '/SoLaNi-ENERGIE.png',
-		title: 'SoLaNi ENERGIE様｜コーポレートサイト',
-		category: 'エネルギー / 企業サイト / Web制作',
-		area: '広島県',
-	},
-	{
-		image: '/SmartES.png',
-		title: 'SmartES様｜サービスサイト',
-		category: 'DX / 業務支援 / サービスサイト',
-		area: '東京都',
-	},
-];
-
-const plans = [
-	{
-		name: 'Light',
-		price: '¥220,000〜',
-		text: '必要な情報をコンパクトにまとめる、スモールスタート向けプラン。',
-	},
-	{
-		name: 'Standard',
-		price: '¥440,000〜',
-		text: '設計・デザイン・実装を一貫して行う、企業サイト向けの基本プラン。',
-	},
-	{
-		name: 'Custom',
-		price: 'お見積もり',
-		text: '採用、EC、多言語など、目的や機能に合わせて個別に設計します。',
-	},
+const strengths = [
+	{ title: '高速表示', text: '最新技術による超高速表示で、ユーザー体験を向上' },
+	{ title: 'SEO 対策', text: '検索エンジンに強い構造設計で、確実に見つけてもらえるサイトへ' },
+	{ title: '地域密着', text: '広島・尾道を拠点に、地域企業のデジタル化を全力サポート' },
 ];
 ---
 
 <Layout>
-	<Header />
+	<Header theme="dark" />
 
-	<main class="overflow-hidden bg-white text-[#092c3c]">
-		<section data-hero-section class="relative min-h-[100svh] overflow-hidden bg-[#37575b]">
-			<div class="absolute inset-0 z-0">
-				<div class="hero-slider swiper h-full w-full">
-					<div class="swiper-wrapper h-full">
+	<main class="home overflow-hidden bg-white text-[#102231]">
+		<section data-hero-section class="relative isolate flex min-h-svh flex-col bg-[#102231] px-6 text-white sm:px-10 lg:px-16">
+			<div class="hero-slider swiper absolute! inset-0 h-full w-full" aria-hidden="true">
+				<div class="swiper-wrapper h-full">
+					{heroImages.map((image, index) => (
 						<div class="swiper-slide h-full">
-							<img
-								src={heroImage01.src}
+							<Image
+								src={image}
 								alt=""
-								width={1920}
-								height={1080}
-								class="h-full w-full object-cover brightness-[0.72]"
+								widths={[640, 960, 1280, image.width]}
+								sizes="100vw"
+								format="webp"
+								quality={80}
+								loading={index === 0 ? 'eager' : 'lazy'}
+								fetchpriority={index === 0 ? 'high' : 'low'}
+								class="h-full w-full object-cover"
 							/>
 						</div>
-						<div class="swiper-slide h-full">
-							<img
-								src={heroImage02.src}
-								alt=""
-								width={1920}
-								height={1080}
-								class="h-full w-full object-cover brightness-[0.72]"
-							/>
-						</div>
-						<div class="swiper-slide h-full">
-							<img
-								src={heroImage03.src}
-								alt=""
-								width={1920}
-								height={1080}
-								class="h-full w-full object-cover brightness-[0.72]"
-							/>
-						</div>
-					</div>
+					))}
 				</div>
 			</div>
-			<div class="absolute inset-0 z-10 bg-black/45 text-justify"></div>
-			<div class="relative z-20 mx-auto flex min-h-[100svh] max-w-[1600px] flex-col items-start justify-center px-6 py-24 text-left sm:px-10 lg:px-16">
-				<h1 class="max-w-6xl text-[clamp(3.5rem,8vw,8.5rem)] font-black leading-[1.08] text-white">
-					Local Business.<br>
-					Digital Growth.
+			<div class="hero-shade pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
+
+			<div class="relative z-20 mx-auto flex w-full max-w-6xl grow flex-col justify-center pt-32 pb-12 sm:pt-36 sm:pb-16">
+				<p lang="en" class="flex max-w-xl items-start gap-3 font-sans text-xs font-medium tracking-[0.12em] text-[#edf3f1] sm:items-center sm:text-sm sm:tracking-[0.2em]">
+					<span aria-hidden="true" class="mt-2 h-px w-6 shrink-0 bg-main sm:mt-0 sm:w-9"></span>
+					<span>Web design studio / Onomichi, Hiroshima</span>
+				</p>
+				<h1 lang="en" class="hero-title mt-7 font-sans font-semibold sm:mt-8">
+					<span class="block">Local Business.</span>
+					<span class="block font-light italic">Digital Growth.</span>
 				</h1>
-				<div class="mt-9 flex flex-col items-start gap-5 text-white">
-					<p class="max-w-xl leading-7 tracking-[0.1rem] font-bold text-lg">
-						地域企業の魅力を、デザインと技術で未来へ届けます。
-					</p>
-				</div>
+				<p class="mt-7 max-w-xl text-base font-bold leading-8 tracking-[0.05em] text-white sm:mt-9 sm:text-lg">
+					地域企業の魅力を、デザインと技術で未来へ届けます。
+				</p>
+			</div>
+
+			<div class="relative z-20 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/35 py-3 sm:py-5">
+				<a href="#about" class="hero-action inline-flex min-h-11 items-center gap-3 rounded-sm text-sm font-bold tracking-wide transition-colors hover:text-[#b5dcff]">
+					BuildLabについて <span aria-hidden="true">↓</span>
+				</a>
+				<button data-hero-motion type="button" hidden class="hero-action min-h-11 cursor-pointer rounded-full border border-white/50 bg-black/30 px-4 text-xs font-bold transition-colors hover:bg-white hover:text-[#102231]">
+					写真の切り替えを停止
+				</button>
 			</div>
 		</section>
 
-		<section id="about" class="relative overflow-hidden bg-[#fbfcfe] px-6 py-24 text-center text-[#253044] sm:px-10 sm:py-32 lg:px-16 lg:py-40">
-			<div class="pointer-events-none absolute left-[8%] top-28 h-44 w-44 rounded-full bg-[#eaf3ff]/70 blur-3xl"></div>
-			<div class="mx-auto max-w-[1480px]">
-				<SectionTitle variant="about" eyebrow="About">
-					地域に寄り添い、未来を築く。
-				</SectionTitle>
-
-				<div class="mx-auto mt-20 max-w-5xl rounded-[28px] border border-[#eef2f7] bg-white px-6 py-12 shadow-[0_22px_48px_rgb(15_23_42_/_0.14)] sm:px-12 sm:py-14 lg:px-20">
-					<div class="space-y-8 text-base font-bold leading-[2] tracking-[0.03em] text-[#6b7280] sm:text-lg">
-						<p>
-							私たちは、地域に根ざした企業だからこそ持つ価値があると信じています。
+		<section id="about" class="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-32">
+			<div class="mx-auto w-full max-w-6xl">
+				<div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+					<div>
+						<div class="border-l-2 border-main py-1 pl-6 sm:pl-8">
+							<SectionTitle variant="approach" eyebrow="About" eyebrowClass={eyebrowClass}>
+								地域に寄り添い、<br class="hidden sm:block" />未来を築く。
+							</SectionTitle>
+						</div>
+						<figure class="mt-8 sm:mt-10">
+							<Image
+								src={heroImage02}
+								alt="瀬戸内の島々を結ぶ橋と海"
+								widths={[384, 640, 960]}
+								width={960}
+								sizes="(min-width: 1024px) 540px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
+								format="webp"
+								quality={80}
+								loading="lazy"
+								decoding="async"
+								class="aspect-[4/3] w-full rounded-[18px] object-cover sm:aspect-[16/10]"
+							/>
+						</figure>
+					</div>
+					<div>
+						<p class="text-xl font-black leading-relaxed tracking-[0.02em] text-[#202526] sm:text-2xl">
+							BuildLabは、地域企業の未来をデザインと技術で支える制作スタジオです。
 						</p>
-						<p>
-							その価値を、正しく伝え、<br />
-							選ばれる理由へ変えていくこと。<br />
-							それが私たちの仕事です。
-						</p>
-						<div class="mx-auto h-1 w-16 bg-[#3b82f6]"></div>
-						<p>
-							美しいデザインだけでは終わらず、<br />
-							伝わる構成、迷わない導線、育て続けられる仕組みまで設計することで、<br />
-							ホームページを「成果につながる資産」へ育てます。
-						</p>
+						<div class="mt-6 space-y-4 text-sm font-medium leading-8 tracking-[0.035em] text-[#687174] sm:text-base">
+							<p>私たちは、地域に根ざした企業だからこそ持つ価値があると信じています。その価値を、正しく伝え、選ばれる理由へ変えていくこと。それが私たちの仕事です。</p>
+							<p>美しいデザインだけでは終わらず、伝わる構成、迷わない導線、育て続けられる仕組みまで設計することで、ホームページを「成果につながる資産」へ育てます。</p>
+						</div>
+						<div class="mt-7">
+							<SectionLink href="/about">私たちについて</SectionLink>
+						</div>
 					</div>
 				</div>
 
-				<div class="mt-24 grid gap-8 lg:grid-cols-3">
-					<article class="rounded-[22px] border border-[#eef2f7] bg-white px-8 py-12 shadow-[0_18px_38px_rgb(15_23_42_/_0.12)]">
-						<div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eaf1ff] text-[#3b82f6]">
-							<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-								<path d="m5 5 8 7-8 7V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
-								<path d="m13 5 8 7-8 7V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
-							</svg>
-						</div>
-						<h3 class="mt-8 text-2xl font-black text-[#253044]">高速表示</h3>
-						<p class="mt-5 text-base font-bold leading-8 text-[#8a94a3]">
-							最新技術による超高速表示で、ユーザー体験を向上
-						</p>
-					</article>
-
-					<article class="rounded-[22px] border border-[#eef2f7] bg-white px-8 py-12 shadow-[0_18px_38px_rgb(15_23_42_/_0.12)]">
-						<div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eaf1ff] text-[#3b82f6]">
-							<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-								<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
-								<path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-							</svg>
-						</div>
-						<h3 class="mt-8 text-2xl font-black text-[#253044]">SEO 対策</h3>
-						<p class="mt-5 text-base font-bold leading-8 text-[#8a94a3]">
-							検索エンジンに強い構造設計で、確実に見つけてもらえるサイトへ
-						</p>
-					</article>
-
-					<article class="rounded-[22px] border border-[#eef2f7] bg-white px-8 py-12 shadow-[0_18px_38px_rgb(15_23_42_/_0.12)]">
-						<div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eaf1ff] text-[#3b82f6]">
-							<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-								<path d="M20.4 5.9a5.1 5.1 0 0 0-7.2 0L12 7.1l-1.2-1.2a5.1 5.1 0 0 0-7.2 7.2L12 21l8.4-7.9a5.1 5.1 0 0 0 0-7.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
-							</svg>
-						</div>
-						<h3 class="mt-8 text-2xl font-black text-[#253044]">地域密着</h3>
-						<p class="mt-5 text-base font-bold leading-8 text-[#8a94a3]">
-							広島・尾道を拠点に、地域企業のデジタル化を全力サポート
-						</p>
-					</article>
-				</div>
-
-				<div class="mt-20 rounded-[28px] bg-[#253044] px-6 py-14 text-white shadow-[0_22px_48px_rgb(15_23_42_/_0.18)] sm:px-10 lg:py-16">
-					<h3 class="text-3xl font-black">BuildLab は、</h3>
-					<p class="mt-7 text-lg font-bold leading-8 text-white/82">
-						地域企業の未来をデザインと技術で支える制作スタジオです。
-					</p>
-					<a
-						href="/about"
-						class="mt-10 inline-flex min-h-14 min-w-52 items-center justify-center rounded-lg bg-white px-8 text-base font-black text-[#253044] transition duration-300 hover:bg-[#3b82f6] hover:text-white"
-					>
-						私たちについて
-					</a>
-				</div>
+				<ul class="mt-12 grid gap-x-8 md:grid-cols-3 lg:mt-16">
+					{strengths.map((strength) => (
+						<li class="border-t border-[#ccd5d5] py-5 md:pt-7 md:pb-0">
+							<h3 class="text-lg font-black tracking-[0.02em] text-[#202526]">{strength.title}</h3>
+							<p class="mt-2 text-sm font-medium leading-7 tracking-[0.025em] text-[#687174]">{strength.text}</p>
+						</li>
+					))}
+				</ul>
 			</div>
 		</section>
 
-		<section id="service" class="relative rounded-t-[28px] bg-white px-6 py-24 sm:px-10 sm:py-32 lg:px-16 lg:py-40">
-			<div class="mx-auto max-w-[1400px]">
-				<SectionTitle variant="services" eyebrow="Services">
-						We design websites<br />
-						<span class="text-[#1c806f]">that move business.</span>
-				</SectionTitle>
-				<div class="mx-auto max-w-4xl text-center">
-					<p class="mx-auto mt-8 max-w-2xl leading-8 text-[#58717b]">
+		<section id="service" class="scroll-mt-24 bg-[#f7f8f7] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-32">
+			<div class="mx-auto w-full max-w-6xl">
+				<div class="grid gap-x-12 gap-y-5 lg:grid-cols-2 lg:items-end">
+					<SectionTitle variant="values" eyebrow="Service" eyebrowClass={eyebrowClass}>
+						Web制作で、<br class="hidden sm:block" />できること。
+					</SectionTitle>
+					<p class="max-w-lg text-sm font-medium leading-8 tracking-[0.035em] text-[#687174] sm:text-base">
 						戦略からデザイン、実装、公開後の改善まで。目的に合わせた一貫したWeb制作をご提供します。
 					</p>
 				</div>
 
-				<div class="relative mx-auto mt-20 max-w-4xl">
-					<div class="absolute bottom-12 left-8 top-12 hidden w-px bg-[#cbdcd8] sm:block"></div>
-					<div class="space-y-10">
-						{services.map((service) => (
-							<article class="relative grid gap-6 border-b border-[#dce7e4] pb-10 sm:grid-cols-[70px_1fr]">
-								<div class={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full ${service.color} text-xl font-black text-white`}>
-									{service.step.replace('Step ', '')}
-								</div>
-								<div class="grid gap-5 md:grid-cols-[1fr_1.2fr] md:items-start">
-									<div>
-										<p class="text-sm font-bold text-[#42a98c]">{service.step}</p>
-										<h3 class="mt-2 text-2xl font-black leading-7">{service.title}</h3>
-										<p class="mt-2 font-bold">{service.subtitle}</p>
-									</div>
-									<p class="leading-8 text-[#58717b]">{service.text}</p>
-								</div>
-							</article>
-						))}
+				<ul class="mt-10 divide-y divide-[#ccd5d5] border-y border-[#ccd5d5] sm:mt-14">
+					{services.map((service) => (
+						<li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-6 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.35fr)] sm:items-center sm:gap-x-6 sm:py-8">
+							<span class="self-start font-sans text-xl font-light italic text-[#005db8] sm:text-3xl">{service.number}</span>
+							<div>
+								<p lang="en" class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#526d69]">{service.label}</p>
+								<h3 class="mt-2 text-xl font-black tracking-[0.02em] text-[#202526] sm:text-2xl">{service.title}</h3>
+							</div>
+							<p class="col-start-2 min-w-0 text-sm font-medium leading-7 tracking-[0.025em] text-[#687174] sm:col-start-auto sm:leading-8">{service.text}</p>
+						</li>
+					))}
+				</ul>
+				<div class="mt-7 sm:mt-9">
+					<SectionLink href="/service">サービスの詳細を見る</SectionLink>
+				</div>
+			</div>
+		</section>
+
+		<section id="works" class="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-32">
+			<div class="mx-auto w-full max-w-6xl">
+				<SectionTitle variant="values" eyebrow="Selected works" eyebrowClass={eyebrowClass}>
+					Webサイト制作実績
+				</SectionTitle>
+				<p class="mt-6 max-w-2xl text-sm font-medium leading-8 tracking-[0.035em] text-[#687174] sm:text-base">
+					オリジナリティの高いデザインに加え、競合を踏まえたコンセプト設計やSEO対策まで考慮したWebサイトを制作しています。
+				</p>
+
+				<div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+					{featuredWorks.map((work) => <WorkCard work={work} featured />)}
+				</div>
+				<div class="mt-7 sm:mt-9">
+					<SectionLink href="/works#works-index">制作実績の一覧を見る</SectionLink>
+				</div>
+			</div>
+		</section>
+
+		<section id="price" class="scroll-mt-24 bg-[#f7f8f7] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-32">
+			<div class="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-7 lg:grid-cols-[0.85fr_1.15fr]">
+				<div class="lg:row-span-2">
+					<div class="border-l-2 border-main py-1 pl-6 sm:pl-8">
+						<SectionTitle variant="approach" eyebrow="Price" eyebrowClass={eyebrowClass}>
+							制作料金の目安。
+						</SectionTitle>
 					</div>
+					<p class="mt-6 max-w-md text-sm font-medium leading-8 tracking-[0.035em] text-[#687174] sm:text-base">
+						サイトの目的や規模に合わせて、必要な内容を整理し、お見積もりをご提案します。
+					</p>
+				</div>
+
+				<div>
+					<dl class="divide-y divide-[#ccd5d5] border-y border-[#ccd5d5]">
+						{featuredPrices.map((plan) => (
+							<div class="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 py-5 sm:gap-x-5 sm:py-6">
+								<dt>
+									<span lang="en" class="block font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-[#526d69] sm:text-xs">{plan.category}</span>
+									<span class="mt-2 block text-base font-black tracking-[0.02em] text-[#202526] sm:text-xl">{plan.summaryTitle ?? plan.title}</span>
+								</dt>
+								<dd class="font-sans text-[clamp(1.25rem,4.8vw,2.25rem)] leading-tight font-semibold tracking-[-0.04em] tabular-nums">{plan.price}</dd>
+							</div>
+						))}
+					</dl>
+					<p class="mt-5 text-xs font-medium leading-7 text-[#687174]">{priceEstimateNote}</p>
+				</div>
+
+				<div class="lg:col-start-2">
+					<SectionLink href="/price">料金の詳細を見る</SectionLink>
 				</div>
 			</div>
 		</section>
 
-		<section id="works" class="relative overflow-hidden bg-white px-6 py-24 text-[#111111] sm:px-10 sm:py-32 lg:px-16 lg:py-40">
-			<div class="pointer-events-none absolute inset-x-0 top-[35%] mx-auto h-[520px] max-w-[1100px] bg-[linear-gradient(120deg,transparent_18%,#eef8fb_18%,#eef8fb_28%,transparent_28%,transparent_43%,#eef8fb_43%,#eef8fb_55%,transparent_55%)] opacity-55"></div>
-			<div class="relative mx-auto max-w-[1500px]">
-				<SectionTitle variant="works" subtitle="Webサイト制作実績">
-						Works
+		<section id="flow" class="scroll-mt-24 bg-[#edf3f1] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-32">
+			<div class="mx-auto w-full max-w-6xl">
+				<SectionTitle variant="approach" eyebrow="Flow" eyebrowClass={eyebrowClass}>
+					制作の流れ
 				</SectionTitle>
-				<div class="text-center">
-					<p class="mx-auto mt-24 max-w-3xl text-xl font-black leading-[2] tracking-[0.08em] text-[#111111]">
-						BuildLabでは、オリジナリティの高いデザインだけでなく、<br class="hidden sm:block" />
-						競合他社を踏まえたコンセプト設計やSEO対策も考慮した、<br class="hidden sm:block" />
-						<span class="text-[#ff3b3b]">「総合力の高いWebサイト」</span>をお作りしています。
-					</p>
-				</div>
-
-				<div class="mt-24 grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
-					{works.map((work) => (
-						<article>
-							<img
-								src={work.image}
-								alt={work.title}
-								class="aspect-[16/9] w-full object-cover shadow-[0_14px_34px_rgb(15_23_42_/_0.12)]"
-								loading="lazy"
-							/>
-							<h3 class="mt-5 text-base font-black leading-7 text-[#111111]">
-								{work.title}
-							</h3>
-							<p class="mt-4 text-sm font-bold leading-7 text-[#8a8f98]">
-								{work.category}<br />
-								{work.area}
-							</p>
-						</article>
+				<p class="mt-6 max-w-2xl text-sm font-medium leading-8 tracking-[0.035em] text-[#687174] sm:text-base">
+					はじめてのWeb制作でも、相談から公開後の運用まで、一つずつ一緒に進めます。
+				</p>
+				<ol class="mt-10 grid gap-x-8 md:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+					{flowPhases.map((phase, index) => (
+						<li class="border-t border-[#b9cbc8] py-6 sm:py-8 lg:pb-0">
+							<span aria-hidden="true" class="font-sans text-3xl font-light italic text-[#005db8]">{String(index + 1).padStart(2, '0')}</span>
+							<p lang="en" class="mt-3 font-sans text-[11px] font-medium tracking-[0.12em] text-[#526d69]">{phase.steps.map((step) => step.label).join(' / ')}</p>
+							<h3 class="mt-3 text-lg font-black tracking-[0.02em] text-[#202526]">{phase.title}</h3>
+							<p class="mt-3 text-sm font-medium leading-7 tracking-[0.025em] text-[#687174]">{phase.description}</p>
+						</li>
 					))}
+				</ol>
+				<div class="mt-5 lg:mt-10">
+					<SectionLink href="/flow">制作の流れを詳しく見る</SectionLink>
 				</div>
 			</div>
 		</section>
 
-		<section id="price" class="bg-[#0d6668] px-6 py-24 text-white sm:px-10 sm:py-32 lg:px-16">
-			<div class="mx-auto max-w-[1400px]">
-				<div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-					<SectionTitle variant="price" eyebrow="Price">
-						Simple plans,<br />clear value.
-					</SectionTitle>
-					<p class="max-w-xl text-lg leading-8 text-white/75">
-						サイトの目的や規模に合わせて選べる基本プランです。内容を伺ったうえで、最適な進め方とお見積もりをご提案します。
-					</p>
-				</div>
-
-				<div class="mt-14 grid gap-px bg-white/25 lg:grid-cols-3">
-					{plans.map((plan, index) => (
-						<article class={`min-h-80 p-8 sm:p-10 ${index === 1 ? 'bg-[#ff922d]' : 'bg-[#0d6668]'}`}>
-							<p class="text-sm font-bold uppercase tracking-[0.2em]">Plan {String(index + 1).padStart(2, '0')}</p>
-							<h3 class="mt-8 text-3xl font-black">{plan.name}</h3>
-							<p class="mt-4 text-2xl font-black">{plan.price}</p>
-							<p class="mt-8 leading-8 text-white/80">{plan.text}</p>
-						</article>
-					))}
-				</div>
-			</div>
-		</section>
-
-		<section id="contact" class="relative rounded-t-[28px] bg-white px-6 py-24 sm:px-10 sm:py-32 lg:px-16 lg:py-40">
-			<div class="mx-auto max-w-[1500px]">
-				<SectionTitle variant="contact" eyebrow="Contact">
-					Get <span class="text-[#1c806f]">in touch.</span>
-					<a slot="action" href="mailto:info@buildlab.jp" class="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#ff922d] text-3xl text-white transition duration-300 hover:rotate-45 hover:bg-[#168bff] sm:h-28 sm:w-28">
-						→
-					</a>
-				</SectionTitle>
-				<div class="mt-16 grid gap-5 border-t border-[#cbd9d6] pt-8 sm:grid-cols-2 sm:items-end">
-					<p class="max-w-xl text-lg leading-8 text-[#58717b]">
-						新規制作、リニューアル、運用のご相談など、まだ要件が固まっていない段階でもお気軽にお問い合わせください。
-					</p>
-					<a href="mailto:info@buildlab.jp" class="text-2xl font-black sm:text-right sm:text-3xl">info@buildlab.jp</a>
-				</div>
-			</div>
-		</section>
+		<CTA
+			id="contact"
+			eyebrow="Contact"
+			title="まずは、ご相談から。"
+			description="新規制作、リニューアル、運用のご相談など、まだ要件が固まっていない段階でもお気軽にお問い合わせください。"
+			href="/contact"
+			label="制作について相談する"
+		/>
 	</main>
 
 	<Footer />
@@ -362,18 +247,99 @@ const plans = [
 	import Swiper from 'swiper';
 	import { Autoplay, EffectFade } from 'swiper/modules';
 
-	new Swiper('.hero-slider', {
-		modules: [Autoplay, EffectFade],
-		loop: true,
-		speed: 1800,
-		effect: 'fade',
-		fadeEffect: {
-			crossFade: true,
-		},
-		allowTouchMove: false,
-		autoplay: {
-			delay: 4000,
-			disableOnInteraction: false,
-		},
-	});
+	const slider = document.querySelector<HTMLElement>('.hero-slider');
+	const motionButton = document.querySelector<HTMLButtonElement>('[data-hero-motion]');
+
+	if (slider && motionButton) {
+		const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const swiper = new Swiper(slider, {
+			modules: [Autoplay, EffectFade],
+			loop: true,
+			speed: 1400,
+			effect: 'fade',
+			fadeEffect: { crossFade: true },
+			allowTouchMove: false,
+			autoplay: { enabled: !preference.matches, delay: 4500, disableOnInteraction: false },
+		});
+
+		const updateMotionButton = () => {
+			motionButton.hidden = preference.matches;
+			motionButton.textContent = swiper.autoplay.running ? '写真の切り替えを停止' : '写真の切り替えを再生';
+		};
+
+		motionButton.addEventListener('click', () => {
+			if (swiper.autoplay.running) {
+				swiper.autoplay.stop();
+			} else {
+				swiper.autoplay.start();
+			}
+			updateMotionButton();
+		});
+
+		preference.addEventListener('change', () => {
+			if (preference.matches) swiper.autoplay.stop();
+			updateMotionButton();
+		});
+		updateMotionButton();
+	}
 </script>
+
+<style>
+	.hero-title {
+		font-size: clamp(1.75rem, 9.9vw, 7.75rem);
+		line-height: 1.02;
+		letter-spacing: -0.045em;
+	}
+
+	.hero-shade {
+		background:
+			linear-gradient(180deg, rgb(4 17 26 / 0.62), transparent 32%, transparent 67%, rgb(4 17 26 / 0.62)),
+			linear-gradient(90deg, rgb(4 17 26 / 0.78), rgb(4 17 26 / 0.48) 68%, rgb(4 17 26 / 0.18));
+	}
+
+	.hero-action:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 4px;
+	}
+
+	.home :global(#contact) {
+		scroll-margin-top: 6rem;
+	}
+
+	.home :global(#contact p:first-child) {
+		color: #526d69;
+	}
+
+	.home :global(#contact a:hover) {
+		background-color: #005db8;
+	}
+
+	.home :global(#contact a:focus-visible) {
+		outline: 2px solid #005db8;
+		outline-offset: 4px;
+	}
+
+	@media (max-width: 639px) {
+		.hero-shade {
+			background:
+				linear-gradient(180deg, rgb(4 17 26 / 0.45), transparent 35%, transparent 66%, rgb(4 17 26 / 0.45)),
+				rgb(4 17 26 / 0.65);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-slider :global(.swiper-slide),
+		.home :global(.work-card),
+		.home :global(.work-card img),
+		.home :global(#contact a) {
+			transition: none !important;
+		}
+
+		.home :global(.work-card),
+		.home :global(.work-card img),
+		.home :global(#contact a) {
+			translate: none;
+			scale: none;
+		}
+	}
+</style>
